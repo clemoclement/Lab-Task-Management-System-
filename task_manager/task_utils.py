@@ -5,14 +5,12 @@ from task_manager.validation import validate_task_title, validate_task_descripti
 tasks = []
 # Implement add_task function
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        print("Invalid task title.")
-        return
-    if not validate_task_description(description):
-        print("Invalid task description.")
-        return
-    if not validate_due_date(due_date):
-        print("Invalid due date. Use the format YYYY-MM-DD.")
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+    except ValueError as e:
+        print(f"Error: {e}")
         return
     task = {
         "title": title,
@@ -20,6 +18,7 @@ def add_task(title, description, due_date):
         "due_date": due_date,
         "completed": False
     }
+    tasks.append(task)
     tasks.append(task)
     print("Task added successfully!")
 # Implement mark_task_as_complete function
